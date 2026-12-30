@@ -1,5 +1,22 @@
 # Lokaal dicteren
 
+[![tests](https://github.com/Samski7/lokaal-dicteren/actions/workflows/tests.yml/badge.svg)](https://github.com/Samski7/lokaal-dicteren/actions/workflows/tests.yml)
+
+> **In English.** Dutch and Flemish dictation for Windows that runs entirely on your own PC: press a
+> hotkey, speak, and the text appears at your cursor. Audio never leaves the machine, which matters
+> for confidential work.
+>
+> - **Pipeline:** voice activity detection (Silero) → Whisper large-v3-turbo → rule-based clean-up →
+>   optional local LLM (Gemma via Ollama). LLM output that strays too far from
+>   what was said (length and word-overlap checks) is rejected and you keep your own text.
+> - **Result:** 7.5% word error rate at 4.5x real time on a laptop GPU (GTX 1650 Ti, int8), the best
+>   of five speech models compared, tied with the larger large-v3 at nearly twice its speed.
+>   This is a small test: 15 sentences (138 s) from FLEURS.
+>   [Full table](#modellen-vergelijken-evalpy), reproducible with `eval.py`.
+> - **Stack:** Python, faster-whisper (CTranslate2), ONNX, FastAPI, Ollama, pytest.
+>
+> The rest of this README is in Dutch, for the people who use the app.
+
 **Dicteren in het Nederlands (en Vlaams) op Windows, volledig lokaal.** Druk een sneltoets,
 spreek, en de tekst verschijnt bij je cursor: in Word, Outlook, je browser of elk ander
 programma. Geen abonnement, geen cloud: je audio verlaat je pc nooit.
@@ -268,12 +285,10 @@ Testaudio komt van `tests\haal_testdata.py`; zonder die audio worden enkele test
 - Na het plakken wordt je vorige klembord teruggezet, maar enkel als dat tekst was
   (een gekopieerde afbeelding of een gekopieerd bestand ben je kwijt).
 
-## Gemaakt door Schildermans AI
+## Gemaakt door
 
-Deze app is gemaakt door **Schildermans AI**: ik help zelfstandigen en kleine bedrijven in
-Vlaanderen hun administratie en dagelijkse taken te automatiseren met AI (facturen naar de
-boekhouder, inbox-triage, planning, offertes uit een spraakmemo, ...).
-Interesse of een vraag? Mail naar [schildermansai@gmail.com](mailto:schildermansai@gmail.com).
+Gebouwd door [Toon Schildermans](https://github.com/Samski7) (Schildermans AI).
+Vraag of idee? Open een [issue](https://github.com/Samski7/lokaal-dicteren/issues).
 
 ## Licentie en dank
 
